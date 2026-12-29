@@ -1,0 +1,21 @@
+{
+  "name": "Abdelrahman Rayhan Store",
+  "short_name": "ريحان عبدالرحمن",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#121f3d",
+  "icons": [
+    {
+      "src": "IMG-20261028-WA0011.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "IMG-20261028-WA0011.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
