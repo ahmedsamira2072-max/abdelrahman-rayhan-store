@@ -8,8 +8,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="ريحان عبدالرحمن" />
-  <link rel="icon" type="image/jpeg" href="FB_IMG_1798298629467.jpg" />
-  <link rel="apple-touch-icon" href="FB_IMG_1798298629467.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -134,6 +135,31 @@
     }
 
     .brand-logo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+    .install-bar {
+      margin: 10px 14px 0;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .install-bar.show { display: flex; }
+    .install-bar span { font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    .install-btn {
+      border: 1px solid var(--gold);
+      background: var(--primary);
+      color: var(--gold-bright);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
     .custom-req-card {
       margin: 10px 14px;
@@ -446,10 +472,15 @@
         </div>
       </div>
       <div class="brand-logo">
-        <img src="FB_IMG_1798298629467.jpg" alt="ريحان عبدالرحمن"
+        <img src="logo.jpg" alt="ريحان عبدالرحمن"
              onerror="this.style.display='none'; this.parentElement.innerText='ريحان\nستايل';">
       </div>
     </div>
+  </div>
+
+  <div class="install-bar show" id="installBar">
+    <span>📲 ثبّت متجر ريحان عبدالرحمن على موبايلك</span>
+    <button class="install-btn" id="installBtn" onclick="triggerInstall()">تثبيت</button>
   </div>
 
   <div id="view-home" class="view active">
@@ -558,6 +589,7 @@
     let activeCategory = "الكل";
     let cart = [];
     let orders = [];
+    let deferredInstallPrompt = null;
 
     try {
       cart = JSON.parse(localStorage.getItem("rayhan_cart") || "[]");
@@ -565,6 +597,34 @@
     } catch (e) {
       cart = [];
       orders = [];
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById("installBar")?.classList.add("show");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      document.getElementById("installBar")?.classList.remove("show");
+    });
+
+    function triggerInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(() => {
+          deferredInstallPrompt = null;
+        });
+      } else {
+        alert("من قائمة Chrome (⋮) اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».");
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
     }
 
     function setCategory(cat, btn) {
