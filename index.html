@@ -4,25 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Abdelrahman Rayhan Store | ريحان عبدالرحمن</title>
-  <meta name="theme-color" content="#132238" />
+  <meta name="theme-color" content="#121f3d" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="ريحان عبدالرحمن" />
   <link rel="icon" type="image/jpeg" href="FB_IMG_1798298629467.jpg" />
   <link rel="apple-touch-icon" href="FB_IMG_1798298629467.jpg" />
-  <link rel="manifest" id="pwaManifest" href="data:application/manifest+json,%7B%22name%22%3A%22Abdelrahman%20Rayhan%20Store%22%2C%22short_name%22%3A%22%D8%B1%D9%8A%D8%AD%D8%A7%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f5f6f8%22%2C%22theme_color%22%3A%22%23132238%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22FB_IMG_1798298629467.jpg%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%2C%7B%22src%22%3A%22FB_IMG_1798298629467.jpg%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #132238;
-      --primary-light: #1e3557;
-      --accent: #d4af37;
-      --accent-soft: #fff8e1;
-      --bg: #f5f6f8;
-      --card: #ffffff;
-      --text: #1c1f26;
-      --muted: #6b7280;
+      --primary: #121f3d;
+      --primary-light: #1e325c;
+      --gold: #c89b3c;
+      --gold-bright: #e6c36a;
+      --gold-soft: #fbf4e2;
+      --bg: #f6f3ec;
+      --card: #fffdf9;
+      --text: #121f3d;
+      --muted: #6c685e;
+      --border: #e5d8b8;
       --radius: 16px;
     }
 
@@ -34,64 +35,91 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top, rgba(200, 155, 60, 0.14), transparent 45%),
+        var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 94px;
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      box-shadow: 0 0 25px rgba(0,0,0,0.06);
+      box-shadow: 0 0 28px rgba(18, 31, 61, 0.08);
     }
 
     .header-wrap { padding: 14px 14px 8px; }
 
     .brand-banner {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #fff;
-      border-radius: 20px;
+      background: linear-gradient(145deg, #fffdf8 0%, #f5edd8 100%);
+      color: var(--primary);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
       padding: 16px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 8px 20px rgba(19, 34, 56, 0.2);
+      box-shadow: 0 8px 22px rgba(18, 31, 61, 0.09);
+      position: relative;
     }
 
-    .brand-info h1 { font-size: 20px; font-weight: 800; margin-bottom: 1px; }
-    .brand-sub-en { font-size: 11px; color: var(--accent); font-weight: 700; letter-spacing: 0.3px; margin-bottom: 4px; direction: ltr; text-align: right; }
-    .brand-info p { font-size: 12px; color: rgba(255,255,255,0.88); line-height: 1.5; }
+    .brand-info h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1px;
+    }
+
+    .brand-sub-en {
+      font-size: 11px;
+      color: #9a6f18;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .brand-info p {
+      font-size: 12px;
+      color: #273554;
+      font-weight: 600;
+      line-height: 1.5;
+    }
 
     .brand-badges {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 7px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
 
     .bride-badge {
-      background: var(--accent);
-      color: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
       font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
     .insta-link {
-      color: #fff;
+      color: var(--primary);
+      background: rgba(200, 155, 60, 0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
       font-size: 11px;
       text-decoration: none;
-      opacity: 0.92;
       font-weight: 700;
     }
 
     .brand-logo {
-      width: 74px;
-      height: 74px;
-      border-radius: 16px;
-      background: var(--card);
-      color: var(--primary);
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      background: var(--primary);
+      color: var(--gold-bright);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -99,7 +127,8 @@
       font-weight: 800;
       font-size: 12px;
       text-align: center;
-      border: 2px solid var(--accent);
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(18, 31, 61, 0.14);
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -108,8 +137,8 @@
 
     .custom-req-card {
       margin: 10px 14px;
-      background: var(--accent-soft);
-      border: 1.5px solid var(--accent);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border: 1.5px solid var(--gold);
       border-radius: var(--radius);
       padding: 13px 14px;
       display: flex;
@@ -117,13 +146,14 @@
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(18, 31, 61, 0.12);
     }
 
     .custom-req-icon {
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
       color: var(--primary);
       display: flex;
       align-items: center;
@@ -133,18 +163,155 @@
       flex-shrink: 0;
     }
 
-    .custom-req-text h3 { font-size: 15px; font-weight: 800; color: var(--primary); }
-    .custom-req-text p { font-size: 12.5px; color: #4b5563; }
+    .custom-req-text h3 { font-size: 15px; font-weight: 800; color: var(--gold-bright); }
+    .custom-req-text p { font-size: 12px; color: rgba(255, 253, 248, 0.88); }
 
     .search-box { margin: 10px 14px; position: relative; }
     .search-box input {
       width: 100%;
-      border: none;
+      border: 1px solid var(--border);
       background: var(--card);
+      color: var(--primary);
       padding: 13px 42px 13px 14px;
       border-radius: 14px;
       font-size: 14px;
       outline: none;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(18, 31, 61, 0.04);
     }
-    .search-box
+    .search-box span {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 14px 10px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    .section-title {
+      padding: 6px 14px 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 14px 14px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(18, 31, 61, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      object-position: center 15%;
+      background: #ece5d5;
+    }
+
+    .product-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .product-title { font-size: 13.5px; font-weight: 700; color: var(--primary); line-height: 1.4; }
+    .product-meta { font-size: 11.5px; color: var(--muted); }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 14.5px; font-weight: 800; color: #9a6f18; }
+
+    .add-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: var(--primary);
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .store-footer {
+      margin: 8px 14px 16px;
+      padding: 12px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .store-footer a {
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .panel {
+      margin: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 3px 10px rgba(18, 31, 61, 0.04);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .cart-item:last-child { border-bottom: none; }
+
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn
