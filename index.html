@@ -1,7 +1,734 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<body style="font-family:sans-serif;padding:24px;background:#f6f3ec;color:#121f3d;">
-  <h2>ريحان عبدالرحمن — اختبار النشر</h2>
-  <p>لو الرسالة دي ظهرت يبقى GitHub Pages شغال تمام.</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelrahman Rayhan Store | ريحان عبدالرحمن</title>
+  <meta name="theme-color" content="#121f3d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ريحان عبدالرحمن" />
+  <link rel="icon" type="image/jpeg" href="FB_IMG_1798298629467.jpg" />
+  <link rel="apple-touch-icon" href="FB_IMG_1798298629467.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #121f3d;
+      --primary-light: #1e325c;
+      --gold: #c89b3c;
+      --gold-bright: #e6c36a;
+      --gold-soft: #fbf4e2;
+      --bg: #f6f3ec;
+      --card: #fffdf9;
+      --text: #121f3d;
+      --muted: #6c685e;
+      --border: #e5d8b8;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, rgba(200, 155, 60, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      padding-bottom: 94px;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      box-shadow: 0 0 28px rgba(18, 31, 61, 0.08);
+    }
+
+    .header-wrap { padding: 14px 14px 8px; }
+
+    .brand-banner {
+      background: linear-gradient(145deg, #fffdf8 0%, #f5edd8 100%);
+      color: var(--primary);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(18, 31, 61, 0.09);
+      position: relative;
+    }
+
+    .brand-info h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1px;
+    }
+
+    .brand-sub-en {
+      font-size: 11px;
+      color: #9a6f18;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .brand-info p {
+      font-size: 12px;
+      color: #273554;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .brand-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bride-badge {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .insta-link {
+      color: var(--primary);
+      background: rgba(200, 155, 60, 0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .brand-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      background: var(--primary);
+      color: var(--gold-bright);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      text-align: center;
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(18, 31, 61, 0.14);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+    .custom-req-card {
+      margin: 10px 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(18, 31, 61, 0.12);
+    }
+
+    .custom-req-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .custom-req-text h3 { font-size: 15px; font-weight: 800; color: var(--gold-bright); }
+    .custom-req-text p { font-size: 12px; color: rgba(255, 253, 248, 0.88); }
+
+    .search-box { margin: 10px 14px; position: relative; }
+    .search-box input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      padding: 13px 42px 13px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(18, 31, 61, 0.04);
+    }
+    .search-box span {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 14px 10px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    .section-title {
+      padding: 6px 14px 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 14px 14px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(18, 31, 61, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      object-position: center 15%;
+      background: #ece5d5;
+    }
+
+    .product-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .product-title { font-size: 13.5px; font-weight: 700; color: var(--primary); line-height: 1.4; }
+    .product-meta { font-size: 11.5px; color: var(--muted); }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 14.5px; font-weight: 800; color: #9a6f18; }
+
+    .add-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: var(--primary);
+      color: var(--gold-bright);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .store-footer {
+      margin: 8px 14px 16px;
+      padding: 12px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .store-footer a {
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .panel {
+      margin: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 3px 10px rgba(18, 31, 61, 0.04);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .cart-item:last-child { border-bottom: none; }
+
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--gold-soft);
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: 1px solid var(--gold);
+      background: var(--primary);
+      color: var(--gold-bright);
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .primary-btn.whatsapp {
+      background: #15803d;
+      color: #fff;
+      border-color: #16a34a;
+    }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fffdf9;
+      color: var(--primary);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--primary);
+      border-top: 1.5px solid var(--gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 10px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 253, 248, 0.72);
+      cursor: pointer;
+      position: relative;
+      padding: 4px 16px;
+      border-radius: 12px;
+    }
+    .nav-item.active {
+      color: var(--gold-bright);
+      background: rgba(200, 155, 60, 0.18);
+    }
+
+    .badge {
+      position: absolute;
+      top: 0;
+      left: 8px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 31, 61, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-top: 2px solid var(--gold);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 24px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: var(--primary); }
+    .close-btn { border: 1px solid var(--border); background: var(--gold-soft); color: var(--primary); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .empty-state { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <div class="header-wrap">
+    <div class="brand-banner">
+      <div class="brand-info">
+        <h1>ريحان عبدالرحمن</h1>
+        <div class="brand-sub-en">Abdelrahman Rayhan Store</div>
+        <p>للبـدل الرجالي والأطفال وجميع الإكسسوارات والساعات والبرفانات</p>
+        <p style="font-size:11.5px; opacity:0.9; margin-top:2px;">📍 البرامون - علي الكوبري بجوار المسجد</p>
+        <div class="brand-badges">
+          <span class="bride-badge">خصومات خاصة للعرائس</span>
+          <a class="insta-link" href="https://instagram.com/ray_han1110" target="_blank">📷 ray_han1110</a>
+        </div>
+      </div>
+      <div class="brand-logo">
+        <img src="FB_IMG_1798298629467.jpg" alt="ريحان عبدالرحمن"
+             onerror="this.style.display='none'; this.parentElement.innerText='ريحان\nستايل';">
+      </div>
+    </div>
+  </div>
+
+  <div id="view-home" class="view active">
+    <div class="custom-req-card" onclick="openCustomModal()">
+      <div class="custom-req-icon">+</div>
+      <div class="custom-req-text" style="flex:1;">
+        <h3>مش لاقي حاجة هنا؟</h3>
+        <p>دوس هنا واكتب المقاس أو البرفان أو الساعة اللي عايزها</p>
+      </div>
+      <div style="font-size:18px; font-weight:800; color:var(--gold-bright);">‹</div>
+    </div>
+
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="دوّر في ريحان عبدالرحمن..." oninput="renderProducts()">
+    </div>
+
+    <div class="categories">
+      <button class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
+      <button class="cat-btn" onclick="setCategory('بدل', this)">بدل</button>
+      <button class="cat-btn" onclick="setCategory('أطقم', this)">أطقم</button>
+      <button class="cat-btn" onclick="setCategory('ساعات', this)">ساعات</button>
+      <button class="cat-btn" onclick="setCategory('برفانات', this)">برفانات</button>
+      <button class="cat-btn" onclick="setCategory('أطفال', this)">أطفال</button>
+      <button class="cat-btn" onclick="setCategory('إكسسوارات', this)">إكسسوارات</button>
+    </div>
+
+    <div class="section-title">
+      <span>الأصناف</span>
+      <span id="countLabel" style="font-size:12px; color:var(--muted); font-weight:600;"></span>
+    </div>
+
+    <div class="grid" id="productsGrid"></div>
+
+    <div class="store-footer">
+      <div>Abdelrahman Rayhan Store — ريحان عبدالرحمن</div>
+      <div style="margin-top:4px;">
+        <a href="https://wa.me/201044840038" target="_blank">واتساب: 01044840038</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-orders" class="view">
+    <div class="section-title"><span>طلباتي السابقة</span></div>
+    <div class="panel" id="ordersList"></div>
+  </div>
+
+  <div id="view-cart" class="view">
+    <div class="section-title"><span>السلة</span></div>
+    <div class="panel" id="cartContainer"></div>
+  </div>
+
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>طلب خاص / مقاس أو موديل معين</h3>
+        <button class="close-btn" onclick="closeCustomModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>اسمك</label>
+        <input type="text" id="reqName" placeholder="اكتب اسمك">
+      </div>
+      <div class="form-group">
+        <label>نوع الطلب</label>
+        <select id="reqType">
+          <option value="بدلة">بدلة</option>
+          <option value="طقم">طقم</option>
+          <option value="ساعة">ساعة</option>
+          <option value="برفان">برفان</option>
+          <option value="أطفال">أطفال</option>
+          <option value="إكسسوارات">إكسسوارات</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>تفاصيل الطلب (المقاس / اللون / الميزانية)</label>
+        <textarea id="reqDetails" rows="3" placeholder="مثال: بدلة أسود مقاس 52 أو طقم أوف وايت..."></textarea>
+      </div>
+      <button class="primary-btn whatsapp" onclick="sendCustomRequest()">إرسال الطلب على واتساب</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchView('home', this)">
+      <span>🏠</span><span>الرئيسية</span>
+    </button>
+    <button class="nav-item" onclick="switchView('orders', this)">
+      <span>🧾</span><span>طلباتي</span>
+    </button>
+    <button class="nav-item" onclick="switchView('cart', this)">
+      <span class="badge" id="cartBadge">0</span>
+      <span>🛍️</span><span>السلة</span>
+    </button>
+  </nav>
+
+  <script>
+    const WHATSAPP_NUMBER = "201044840038";
+
+    const PRODUCTS = [
+      { id: 1, name: "طقم أسود رسمي بكرافتة حمراء", category: "بدل", price: 1850, meta: "مقاسات متاحة", img: "FB_IMG_1798298650000.jpg" },
+      { id: 2, name: "بدلة سوداء كلاسيك (إطلالة مناسبات)", category: "بدل", price: 1950, meta: "خامة ممتازة", img: "FB_IMG_1798298627102.jpg" },
+      { id: 3, name: "طقم أوف وايت بقميص نبيتي", category: "أطقم", price: 1650, meta: "كاجوال / سيمي فورمال", img: "IMG-20261028-WA0011.jpg" },
+      { id: 4, name: "ساعة SKMEI ذهبي بفصوص", category: "ساعات", price: 650, meta: "مناسبة للهدايا والعرائس", img: "IMG-20261127-WA0001.jpg" },
+      { id: 5, name: "ساعة XIGE 4249 جلد بني", category: "ساعات", price: 550, meta: "إطار روز جولد أنيق", img: "IMG-20261207-WA0065.jpg" }
+    ];
+
+    let activeCategory = "الكل";
+    let cart = [];
+    let orders = [];
+
+    try {
+      cart = JSON.parse(localStorage.getItem("rayhan_cart") || "[]");
+      orders = JSON.parse(localStorage.getItem("rayhan_orders") || "[]");
+    } catch (e) {
+      cart = [];
+      orders = [];
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
+        const matchQ = p.name.toLowerCase().includes(q) || p.meta.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const countEl = document.getElementById("countLabel");
+      if (countEl) countEl.innerText = `${filtered.length} صنف`;
+
+      const grid = document.getElementById("productsGrid");
+      if (!grid) return;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">مفيش نتائج مطابقة. جرب زر «مش لاقي حاجة هنا؟»</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <img class="product-img" src="${p.img}" alt="${p.name}"
+               onerror="this.onerror=null; this.style.background='#e5d8b8';">
+          <div class="product-body">
+            <div>
+              <div class="product-title">${p.name}</div>
+              <div class="product-meta">${p.meta}</div>
+            </div>
+            <div class="product-footer">
+              <div class="price">${p.price} ج</div>
+              <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      else {
+        const prod = PRODUCTS.find(p => p.id === id);
+        if (prod) cart.push({ ...prod, qty: 1 });
+      }
+      saveCart();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function saveCart() {
+      try { localStorage.setItem("rayhan_cart", JSON.stringify(cart)); } catch (e) {}
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const badge = document.getElementById("cartBadge");
+      if (!badge) return;
+      if (totalQty > 0) { badge.style.display = "flex"; badge.innerText = totalQty; }
+      else badge.style.display = "none";
+    }
+
+    function renderCart() {
+      const el = document.getElementById("cartContainer");
+      if (!el) return;
+      if (!cart.length) {
+        el.innerHTML = `<div class="empty-state">السلة فاضية حالياً. اختار منتجاتك من الرئيسية.</div>`;
+        return;
+      }
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      el.innerHTML = `
+        ${cart.map(i => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700; font-size:14px;">${i.name}</div>
+              <div style="font-size:12.5px; color:var(--muted);">${i.price} ج × ${i.qty} = ${i.price * i.qty} ج</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+              <span style="font-weight:800;">${i.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join("")}
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px; margin-top:12px;">
+          <span>الإجمالي</span><span>${total} ج</span>
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label>الاسم</label><input type="text" id="custName" placeholder="اسم العميل">
+        </div>
+        <div class="form-group">
+          <label>العنوان أو ملاحظة (المقاس / اللون)</label>
+          <textarea id="custNote" rows="2" placeholder="اكتب العنوان وأي تفاصيل..."></textarea>
+        </div>
+        <button class="primary-btn whatsapp" onclick="checkoutWhatsApp(${total})">تأكيد وإرسال الطلب عبر واتساب</button>
+      `;
+    }
+
+    function checkoutWhatsApp(total) {
+      const name = (document.getElementById("custName")?.value || "").trim() || "عميل";
+      const note = (document.getElementById("custNote")?.value || "").trim() || "بدون ملاحظات";
+      const lines = cart.map(i => `- ${i.name} (${i.qty}) = ${i.price * i.qty} ج`).join("\n");
+      const msg = `السلام عليكم، طلب جديد من Abdelrahman Rayhan Store (ريحان عبدالرحمن):\nالاسم: ${name}\n${lines}\nالإجمالي: ${total} ج\nملاحظات: ${note}`;
+
+      orders.unshift({ date: new Date().toLocaleDateString("ar-EG"), total, items: cart.map(i => `${i.name} (${i.qty})`).join("، ") });
+      try { localStorage.setItem("rayhan_orders", JSON.stringify(orders)); } catch (e) {}
+      cart = []; saveCart(); renderCart();
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderOrders() {
+      const el = document.getElementById("ordersList");
+      if (!el) return;
+      if (!orders.length) { el.innerHTML = `<div class="empty-state">لسه مفيش طلبات سابقة.</div>`; return; }
+      el.innerHTML = orders.map(o => `
+        <div class="cart-item" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <div style="width:100%; display:flex; justify-content:space-between; font-weight:800;">
+            <span>طلب بتاريخ ${o.date}</span><span>${o.total} ج</span>
+          </div>
+          <div style="font-size:13px; color:var(--muted);">${o.items}</div>
+        </div>
+      `).join("");
+    }
+
+    function openCustomModal() { document.getElementById("customModal").classList.add("open"); }
+    function closeCustomModal() { document.getElementById("customModal").classList.remove("open"); }
+
+    function sendCustomRequest() {
+      const name = (document.getElementById("reqName")?.value || "").trim() || "عميل";
+      const type = document.getElementById("reqType").value;
+      const details = (document.getElementById("reqDetails")?.value || "").trim();
+      if (!details) { alert("من فضلك اكتب تفاصيل الطلب الأول"); return; }
+      const msg = `السلام عليكم، طلب خاص من Abdelrahman Rayhan Store (ريحان عبدالرحمن):\nالاسم: ${name}\nالنوع: ${type}\nالتفاصيل: ${details}`;
+      closeCustomModal();
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function switchView(view, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (view === "cart") renderCart();
+      if (view === "orders") renderOrders();
+    }
+
+    renderProducts();
+    updateBadge();
+  </script>
 </body>
 </html>
